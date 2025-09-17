@@ -29,7 +29,16 @@ Example usage:
 from .api.benchmark import Benchmark
 from .api.results import Results
 from .api.quick_compare import compare_models
-from .api.utils import list_models, list_datasets, estimate_cost
+from .api.utils import (
+    list_models,
+    list_datasets,
+    estimate_cost,
+    check_credentials,
+    get_model_info,
+    get_dataset_info,
+    suggest_models_for_budget,
+    get_popular_model_combinations
+)
 
 # Jupyter integration (optional)
 try:
@@ -50,7 +59,12 @@ __all__ = [
     "Results",
     "list_models",
     "list_datasets",
-    "estimate_cost"
+    "estimate_cost",
+    "check_credentials",
+    "get_model_info",
+    "get_dataset_info",
+    "suggest_models_for_budget",
+    "get_popular_model_combinations"
 ]
 
 # Add Jupyter functions to public API if available

@@ -67,7 +67,7 @@ def display_model_comparison_table(results: 'Results') -> None:
     html += '<table class="llm-bench-table" id="results-table">'
     html += '<thead><tr>'
     for col in df.columns:
-        html += f'<th onclick="sortTable(\\'{col}\\')" style="cursor: pointer;">{col} ▲▼</th>'
+        html += f'<th onclick="sortTable(\'{col}\')" style="cursor: pointer;">{col} ▲▼</th>'
     html += '</tr></thead><tbody>'
 
     # Find best/worst for highlighting
