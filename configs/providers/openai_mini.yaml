@@ -1,0 +1,8 @@
+# GPT-4o Mini - OpenAI's most cost-effective model
+provider: openai
+model_name: gpt-4o-mini
+temperature: 0.0
+max_tokens: 128
+response_format:
+  type: json_object
+system_prompt: "You are a helpful assistant that classifies text. Always respond with valid JSON."

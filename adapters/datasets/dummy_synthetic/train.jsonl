@@ -1,0 +1,40 @@
+{"id": "ex0", "text": "Exclusive offer: cruise free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex1", "text": "Lunch at noon near Main St?", "label": "ham", "meta": {}}
+{"id": "ex2", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex3", "text": "WIN a gift card now! Click http://secure-update.net to claim.", "label": "spam", "meta": {}}
+{"id": "ex4", "text": "Lunch at noon near Main St?", "label": "ham", "meta": {}}
+{"id": "ex5", "text": "Exclusive offer: iPhone free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex6", "text": "Can you review the doc by tomorrow?", "label": "ham", "meta": {}}
+{"id": "ex7", "text": "Your account is suspended. Verify at http://examp1e.com.", "label": "spam", "meta": {}}
+{"id": "ex8", "text": "Exclusive offer: cruise free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex9", "text": "Lunch at 1pm near Main St?", "label": "ham", "meta": {}}
+{"id": "ex10", "text": "Lunch at tomorrow near 2nd Ave?", "label": "ham", "meta": {}}
+{"id": "ex11", "text": "Your account is suspended. Verify at http://examp1e.com.", "label": "spam", "meta": {}}
+{"id": "ex12", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex13", "text": "WIN a iPhone now! Click http://secure-update.net to claim.", "label": "spam", "meta": {}}
+{"id": "ex14", "text": "Your order #A12 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex15", "text": "WIN a gift card now! Click http://examp1e.com to claim.", "label": "spam", "meta": {}}
+{"id": "ex16", "text": "Exclusive offer: gift card free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex17", "text": "Your order #B34 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex18", "text": "Your order #C56 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex19", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex20", "text": "Exclusive offer: iPhone free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex21", "text": "Your order #B34 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex22", "text": "Can you review the doc by tomorrow?", "label": "ham", "meta": {}}
+{"id": "ex23", "text": "Lunch at tomorrow near Main St?", "label": "ham", "meta": {}}
+{"id": "ex24", "text": "Exclusive offer: gift card free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex25", "text": "WIN a iPhone now! Click http://secure-update.net to claim.", "label": "spam", "meta": {}}
+{"id": "ex26", "text": "WIN a cruise now! Click http://examp1e.com to claim.", "label": "spam", "meta": {}}
+{"id": "ex27", "text": "Your order #B34 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex28", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex29", "text": "Your order #C56 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex30", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex31", "text": "WIN a cruise now! Click http://secure-update.net to claim.", "label": "spam", "meta": {}}
+{"id": "ex32", "text": "Lunch at 1pm near 2nd Ave?", "label": "ham", "meta": {}}
+{"id": "ex33", "text": "Lunch at noon near 2nd Ave?", "label": "ham", "meta": {}}
+{"id": "ex34", "text": "Exclusive offer: iPhone free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex35", "text": "Your order #B34 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex36", "text": "Exclusive offer: gift card free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex37", "text": "WIN a cruise now! Click http://examp1e.com to claim.", "label": "spam", "meta": {}}
+{"id": "ex38", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex39", "text": "Your order #A12 has shipped.", "label": "ham", "meta": {}}

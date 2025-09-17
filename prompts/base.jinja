@@ -1,0 +1,18 @@
+You are a classifier. Possible labels: {{ labels|join(', ') }}.
+Definitions:
+{% for k,v in label_definitions.items() -%}
+- {{k}}: {{v}}
+{% endfor %}
+
+Return ONLY compact JSON with keys: label, scores, rationale_text, evidence_spans.
+
+{% if fewshot %}
+Examples:
+{% for s in fewshot -%}
+- IN: {{ s["text"] }}
+  OUT: {{ s["label"] }}
+{% endfor %}
+{% endif %}
+
+MESSAGE:
+{{ text }}

@@ -1,0 +1,10 @@
+{"id": "ex0", "text": "Lunch at 1pm near 2nd Ave?", "label": "ham", "meta": {}}
+{"id": "ex1", "text": "Can you review the doc by tomorrow?", "label": "ham", "meta": {}}
+{"id": "ex2", "text": "Your order #C56 has shipped.", "label": "ham", "meta": {}}
+{"id": "ex3", "text": "Exclusive offer: iPhone free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex4", "text": "Exclusive offer: cruise free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex5", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex6", "text": "Can you review the doc by noon?", "label": "ham", "meta": {}}
+{"id": "ex7", "text": "Exclusive offer: iPhone free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex8", "text": "Exclusive offer: cruise free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex9", "text": "Your order #B34 has shipped.", "label": "ham", "meta": {}}

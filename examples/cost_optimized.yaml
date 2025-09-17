@@ -1,0 +1,32 @@
+# Cost-optimized model comparison
+# Tests cheapest available models for high-volume classification
+
+name: "cost_optimized"
+description: "Find the best price/performance model for large-scale deployment"
+
+# Cheapest models across different providers
+models:
+  - "openrouter/meta-llama/llama-3.1-8b-instruct"  # ~$0.06/1M tokens
+  - "together_ai/Qwen/Qwen2.5-7B-Instruct"        # ~$0.20/1M tokens
+  - "gpt-4o-mini"                                   # ~$0.15/1M tokens
+
+model_config:
+  temperature: 0.0
+  max_tokens: 64  # Shorter responses to save costs
+
+dataset: "imdb"
+sample_size: 200  # Larger sample since models are cheap
+
+task: "sentiment"
+labels: ["positive", "negative"]
+label_definitions:
+  positive: "Positive movie review"
+  negative: "Negative movie review"
+
+prompt_template: "prompts/sentiment.jinja"
+
+# Very tight budget for cost testing
+budget_limit: 0.50
+
+batch_size: 32  # Higher batch for efficiency
+seed: 13

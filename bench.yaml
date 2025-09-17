@@ -1,0 +1,4 @@
+project:
+  data_dir: "./data"
+  runs_dir: "./runs"
+  seed: 13

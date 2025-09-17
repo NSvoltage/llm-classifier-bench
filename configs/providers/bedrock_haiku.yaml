@@ -1,0 +1,6 @@
+# AWS Bedrock - Claude 3 Haiku (pay-per-use, no subscription needed)
+provider: bedrock
+model_name: anthropic.claude-3-haiku-20240307-v1:0
+temperature: 0.0
+max_tokens: 128
+system_prompt: "You are a helpful assistant that classifies text. Always respond with valid JSON."

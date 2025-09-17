@@ -1,0 +1,14 @@
+task: sentiment
+labels: [positive, negative]
+label_definitions:
+  positive: "Expressing positive emotions, satisfaction, or approval."
+  negative: "Expressing negative emotions, dissatisfaction, or criticism."
+fields:
+  input_field: text
+  label_field: label
+metrics:
+  - classification.accuracy
+  - classification.f1_macro
+explanations:
+  require_rationale: true
+  require_evidence_spans: false

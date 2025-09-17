@@ -1,0 +1,5 @@
+provider: http_stub
+model: stub/minimal
+json_mode: true
+max_tokens: 128
+temperature: 0.0

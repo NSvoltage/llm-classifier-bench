@@ -1,0 +1,9 @@
+dataset_id: naman/dummy_synthetic@0.1.0
+task: spam
+license: CC-BY-4.0
+splits: { train: 40, dev: 10, test: 20 }
+schema: { fields: [id, text, label, meta] }
+labels: [spam, ham]
+source: { kind: synthetic, generator: "dummy_synthetic/builder.py" }
+hash: { content_sha256: "8239c93cede6949cbf9bb1020d4f256f74f550641f87628003b6f294b79d0aa2" }  # builder fills this
+notes: "Tiny synthetic set for smoke tests."

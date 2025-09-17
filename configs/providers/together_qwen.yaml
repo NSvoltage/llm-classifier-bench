@@ -1,0 +1,6 @@
+# Together AI - Qwen 2.5 7B (fast, cheap open source)
+provider: together
+model_name: Qwen/Qwen2.5-7B-Instruct
+temperature: 0.0
+max_tokens: 128
+system_prompt: "You are a helpful assistant that classifies text. Always respond with valid JSON."

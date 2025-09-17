@@ -1,0 +1,17 @@
+You are a news topic classifier. Categorize the following news article into one of the predefined topics.
+
+Topics: {{ labels|join(', ') }}.
+
+Topic Definitions:
+{% for k,v in label_definitions.items() -%}
+- {{k}}: {{v}}
+{% endfor %}
+
+Return your classification as JSON with these keys:
+- label: the topic category (one of: {{ labels|join(', ') }})
+- scores: confidence scores for each topic (values between 0 and 1)
+- rationale_text: brief explanation of why this topic was chosen
+- evidence_spans: list of key phrases from the text that support your classification
+
+ARTICLE:
+{{ text }}

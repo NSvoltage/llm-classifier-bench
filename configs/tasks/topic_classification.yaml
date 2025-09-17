@@ -1,0 +1,16 @@
+task: topic_classification
+labels: [world, sports, business, sci_tech]
+label_definitions:
+  world: "International news, politics, and global affairs."
+  sports: "Sports news, events, and athletic competitions."
+  business: "Business, finance, economy, and corporate news."
+  sci_tech: "Science, technology, and innovation news."
+fields:
+  input_field: text
+  label_field: label
+metrics:
+  - classification.accuracy
+  - classification.f1_macro
+explanations:
+  require_rationale: true
+  require_evidence_spans: true

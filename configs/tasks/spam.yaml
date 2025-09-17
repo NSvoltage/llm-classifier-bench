@@ -1,0 +1,14 @@
+task: spam
+labels: [spam, ham]
+label_definitions:
+  spam: "Unsolicited or deceptive promotional or phishing-like content."
+  ham: "Legitimate personal or transactional message."
+fields:
+  input_field: text
+  label_field: label
+metrics:
+  - classification.accuracy
+  - classification.f1_macro
+explanations:
+  require_rationale: true
+  require_evidence_spans: false

@@ -1,0 +1,4 @@
+# Qwen 2.5 7B via Ollama - Free, high-quality open source model
+provider: qwen25
+temperature: 0.0
+system_prompt: "You are a helpful assistant that classifies text. Always respond with valid JSON."

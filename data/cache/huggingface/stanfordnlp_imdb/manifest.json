@@ -1,0 +1,12 @@
+{
+  "dataset_id": "stanfordnlp/imdb",
+  "hf_path": "stanfordnlp/imdb",
+  "hf_config": null,
+  "splits": [
+    "train",
+    "test",
+    "unsupervised"
+  ],
+  "text_field": "text",
+  "label_field": "label"
+}

@@ -1,0 +1,20 @@
+{"id": "ex0", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex1", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex2", "text": "Exclusive offer: cruise free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex3", "text": "Lunch at 1pm near 2nd Ave?", "label": "ham", "meta": {}}
+{"id": "ex4", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex5", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex6", "text": "Can you review the doc by tomorrow?", "label": "ham", "meta": {}}
+{"id": "ex7", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex8", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex9", "text": "WIN a gift card now! Click http://secure-update.net to claim.", "label": "spam", "meta": {}}
+{"id": "ex10", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex11", "text": "Your account is suspended. Verify at http://examp1e.com.", "label": "spam", "meta": {}}
+{"id": "ex12", "text": "Can you review the doc by tomorrow?", "label": "ham", "meta": {}}
+{"id": "ex13", "text": "Lunch at noon near Main St?", "label": "ham", "meta": {}}
+{"id": "ex14", "text": "Can you review the doc by tomorrow?", "label": "ham", "meta": {}}
+{"id": "ex15", "text": "WIN a gift card now! Click http://secure-update.net to claim.", "label": "spam", "meta": {}}
+{"id": "ex16", "text": "Your account is suspended. Verify at http://secure-update.net.", "label": "spam", "meta": {}}
+{"id": "ex17", "text": "Exclusive offer: iPhone free if you respond today.", "label": "spam", "meta": {}}
+{"id": "ex18", "text": "Can you review the doc by 1pm?", "label": "ham", "meta": {}}
+{"id": "ex19", "text": "Lunch at tomorrow near 2nd Ave?", "label": "ham", "meta": {}}

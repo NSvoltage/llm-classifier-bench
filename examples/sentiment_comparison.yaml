@@ -1,0 +1,42 @@
+# Simple sentiment analysis comparison
+# Single file replaces: provider config + task config + run config + orchestration config
+
+name: "sentiment_comparison"
+description: "Compare GPT-4o-mini vs Claude 3.5 Haiku on IMDB sentiment"
+
+# Models to compare (LiteLLM handles all providers automatically)
+models:
+  - "gpt-4o-mini"
+  - "claude-3-5-haiku-20241022"
+
+# Model settings (applied to all models)
+model_config:
+  temperature: 0.0
+  max_tokens: 128
+  system_prompt: "You are a helpful assistant that classifies text. Always respond with valid JSON."
+
+# Dataset configuration
+dataset: "imdb"
+split: "test"
+sample_size: 50  # Small sample for quick testing
+
+# Task definition
+task: "sentiment"
+labels: ["positive", "negative"]
+label_definitions:
+  positive: "Expressing positive emotions, satisfaction, or approval."
+  negative: "Expressing negative emotions, dissatisfaction, or criticism."
+
+# Prompt configuration
+prompt_template: "prompts/sentiment.jinja"
+
+# Cost protection
+budget_limit: 2.0  # Stop if cost exceeds $2
+
+# Performance settings
+batch_size: 16
+timeout_seconds: 60
+seed: 13
+
+# Output
+output_dir: "./runs"

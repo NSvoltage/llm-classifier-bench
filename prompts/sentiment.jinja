@@ -1,0 +1,16 @@
+You are a sentiment analysis classifier. Analyze the following text and determine its sentiment.
+
+Possible sentiments: {{ labels|join(', ') }}.
+
+Definitions:
+{% for k,v in label_definitions.items() -%}
+- {{k}}: {{v}}
+{% endfor %}
+
+Return your analysis as JSON with these keys:
+- label: the sentiment (one of: {{ labels|join(', ') }})
+- scores: confidence scores for each label (sum to 1.0)
+- rationale_text: brief explanation of your classification (1-2 sentences)
+
+TEXT TO ANALYZE:
+{{ text }}

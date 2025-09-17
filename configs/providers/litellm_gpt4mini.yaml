@@ -1,0 +1,6 @@
+# LiteLLM - GPT-4o Mini via unified interface
+provider: litellm
+model: gpt-4o-mini
+temperature: 0.0
+max_tokens: 128
+system_prompt: "You are a helpful assistant that classifies text. Always respond with valid JSON."
