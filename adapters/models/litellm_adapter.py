@@ -113,6 +113,9 @@ class LiteLLMAdapter(ModelAdapter):
                 # Extract content
                 content = response.choices[0].message.content
 
+                # Debug: print actual model response
+                print(f"   📝 Model response: {content[:200]}{'...' if len(content) > 200 else ''}")
+
                 # Parse JSON response
                 try:
                     # Handle potential markdown code blocks
@@ -123,18 +126,21 @@ class LiteLLMAdapter(ModelAdapter):
                         json_str = content.split("```")[1].split("```")[0].strip()
 
                     result = json.loads(json_str)
-                except (json.JSONDecodeError, IndexError):
+                    print(f"   ✅ Parsed JSON: {result}")
+                except (json.JSONDecodeError, IndexError) as e:
+                    print(f"   ❌ JSON parsing failed: {e}")
+                    print(f"   📄 Raw content: {content}")
                     # Fallback for non-JSON responses
                     result = {
                         "label": "unknown",
-                        "scores": {},
+                        "scores": {"unknown": 1.0},  # Provide default score
                         "rationale_text": content,
                         "evidence_spans": None
                     }
 
                 # Extract fields with defaults
                 label = result.get("label", "unknown")
-                scores = result.get("scores", {})
+                scores = result.get("scores", {"unknown": 1.0})  # Provide default score
                 rationale = result.get("rationale_text", None)
                 evidence = result.get("evidence_spans", None)
 
@@ -169,7 +175,7 @@ class LiteLLMAdapter(ModelAdapter):
                 # Handle API errors
                 outputs.append(ModelOutput(
                     label="error",
-                    scores={},
+                    scores={"error": 1.0},  # Provide default score
                     rationale_text=f"Error: {str(e)}",
                     evidence_spans=None,
                     tokens_in=len(prompt.split()),

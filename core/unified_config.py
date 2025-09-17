@@ -19,7 +19,7 @@ class BenchmarkConfig:
     models: List[str] = field(default_factory=lambda: ["gpt-4o-mini"])
     model_config: Dict[str, Any] = field(default_factory=lambda: {
         "temperature": 0.0,
-        "max_tokens": 128,
+        "max_tokens": 512,  # Sufficient for complete JSON responses with evidence
         "system_prompt": "You are a helpful assistant that classifies text. Always respond with valid JSON."
     })
 

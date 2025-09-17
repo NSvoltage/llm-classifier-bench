@@ -1,0 +1,27 @@
+batch_size: 16
+budget_limit: 2.0
+dataset: imdb
+description: Compare models on IMDB movie review sentiment
+fewshot_examples: null
+label_definitions:
+  negative: Expressing negative emotions, dissatisfaction, or criticism.
+  positive: Expressing positive emotions, satisfaction, or approval.
+labels:
+- positive
+- negative
+model_config:
+  max_tokens: 128
+  system_prompt: You are a helpful assistant that classifies text. Always respond
+    with valid JSON.
+  temperature: 0.0
+models:
+- gpt-4o-mini
+- claude-3-5-haiku-20241022
+name: sentiment_analysis
+output_dir: ./runs
+prompt_template: prompts/base.jinja
+sample_size: 50
+seed: 13
+split: test
+task: sentiment
+timeout_seconds: 60

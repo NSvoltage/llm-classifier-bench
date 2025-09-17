@@ -1,0 +1,30 @@
+batch_size: 16
+budget_limit: 1.0
+dataset: ag_news
+description: AG News topic classification
+fewshot_examples: null
+label_definitions:
+  business: Business, finance, and economy
+  sci_tech: Science and technology news
+  sports: Sports news and athletic competitions
+  world: International news and global affairs
+labels:
+- world
+- sports
+- business
+- sci_tech
+model_config:
+  max_tokens: 128
+  system_prompt: You are a helpful assistant that classifies text. Always respond
+    with valid JSON.
+  temperature: 0.0
+models:
+- gpt-4o-mini
+name: news_classification
+output_dir: ./runs
+prompt_template: prompts/base.jinja
+sample_size: 25
+seed: 13
+split: test
+task: topic
+timeout_seconds: 60

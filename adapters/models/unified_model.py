@@ -27,7 +27,7 @@ class UnifiedModel(ModelAdapter):
         self,
         model_name: str,
         temperature: float = 0.0,
-        max_tokens: int = 128,
+        max_tokens: int = 512,  # Sufficient for complete JSON responses with evidence
         system_prompt: Optional[str] = None,
         **kwargs
     ):
@@ -102,6 +102,15 @@ class UnifiedModel(ModelAdapter):
                 content = response.choices[0].message.content
                 parsed_result = self._parse_json_response(content)
 
+                # Show clean prediction result
+                label = parsed_result.get("label", "unknown")
+                scores = parsed_result.get('scores', {})
+                if label != "unknown" and scores:
+                    confidence = max(scores.values()) if scores else 0
+                    print(f"   ✅ {label} ({confidence:.1%} confidence)")
+                else:
+                    print(f"   ⚠️  Parsing failed - using fallback")
+
                 # Get token usage and cost
                 usage = response.usage
                 tokens_in = usage.prompt_tokens if usage else self._estimate_tokens(enhanced_prompt)
@@ -116,9 +125,15 @@ class UnifiedModel(ModelAdapter):
                 latency_ms = int((time.time() - t0) * 1000)
 
                 # Create output
+                scores = parsed_result.get("scores", {})
+                # Ensure scores are not empty for validation
+                if not scores:
+                    label = parsed_result.get("label", "unknown")
+                    scores = {label: 1.0} if label != "unknown" else {"unknown": 1.0}
+
                 output = ModelOutput(
                     label=parsed_result.get("label", "unknown"),
-                    scores=parsed_result.get("scores", {}),
+                    scores=scores,
                     rationale_text=parsed_result.get("rationale_text"),
                     evidence_spans=parsed_result.get("evidence_spans"),
                     tokens_in=tokens_in,
@@ -144,7 +159,7 @@ class UnifiedModel(ModelAdapter):
                     error_msg = self._format_error_message(str(e))
                     return ModelOutput(
                         label="error",
-                        scores={},
+                        scores={"error": 1.0},  # Provide default score
                         rationale_text=f"Model error: {error_msg}",
                         evidence_spans=None,
                         tokens_in=self._estimate_tokens(prompt),
@@ -159,7 +174,7 @@ class UnifiedModel(ModelAdapter):
         # This should never be reached due to the logic above
         return ModelOutput(
             label="error",
-            scores={},
+            scores={"error": 1.0},  # Provide default score
             rationale_text="Maximum retries exceeded",
             evidence_spans=None,
             tokens_in=self._estimate_tokens(prompt),
@@ -177,11 +192,12 @@ class UnifiedModel(ModelAdapter):
     def _parse_json_response(self, content: str) -> Dict[str, Any]:
         """Parse JSON from model response, handling various formats."""
         if not content:
-            return {"label": "unknown", "scores": {}}
+            return {"label": "unknown", "scores": {"unknown": 1.0}}
 
         # Try direct JSON parsing first
         try:
-            return json.loads(content)
+            result = json.loads(content)
+            return result
         except json.JSONDecodeError:
             pass
 
@@ -215,7 +231,7 @@ class UnifiedModel(ModelAdapter):
         # Final fallback: return text as rationale
         return {
             "label": "unknown",
-            "scores": {},
+            "scores": {"unknown": 1.0},  # Provide default score
             "rationale_text": content,
             "evidence_spans": None
         }

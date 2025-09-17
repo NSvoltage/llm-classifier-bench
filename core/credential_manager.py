@@ -187,16 +187,18 @@ class CredentialManager:
         for model in models:
             model_lower = model.lower()
 
-            if any(x in model_lower for x in ["gpt", "openai"]):
+            # Check prefixed providers first (more specific)
+            if "openrouter/" in model_lower:
+                providers.add("openrouter")
+            elif "bedrock/" in model_lower:
+                providers.add("aws")
+            elif "together" in model_lower:
+                providers.add("together")
+            # Then check for direct provider models
+            elif any(x in model_lower for x in ["gpt", "openai"]):
                 providers.add("openai")
             elif any(x in model_lower for x in ["claude", "anthropic"]):
                 providers.add("anthropic")
-            elif "bedrock/" in model_lower:
-                providers.add("aws")
-            elif "openrouter/" in model_lower:
-                providers.add("openrouter")
-            elif "together" in model_lower:
-                providers.add("together")
 
         return list(providers)
 

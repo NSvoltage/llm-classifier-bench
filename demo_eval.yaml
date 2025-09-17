@@ -1,0 +1,36 @@
+name: "Demo Multi-Model Evaluation"
+description: "Small demo comparing 5 models on IMDB sentiment (10 samples)"
+
+# Models to test - mix of providers
+models:
+  - "gpt-4o-mini"                                    # OpenAI cheapest
+  - "claude-3-5-haiku-20241022"                      # Anthropic good value
+  - "gpt-3.5-turbo"                                  # OpenAI classic
+  - "openrouter/meta-llama/llama-3.1-8b-instruct"   # Open source via OpenRouter
+  - "together_ai/Qwen/Qwen2.5-7B-Instruct"          # Alternative provider
+
+# Dataset configuration
+dataset: "imdb"
+split: "test"
+sample_size: 10  # Small sample for demo
+
+# Task setup
+task: "sentiment"
+labels: ["positive", "negative"]
+label_definitions:
+  positive: "Positive sentiment, approval, satisfaction, good reviews"
+  negative: "Negative sentiment, criticism, dissatisfaction, bad reviews"
+
+# Cost protection
+budget_limit: 0.50  # 50 cents max - very conservative
+require_approval: false  # Auto-approve small costs
+
+# Generation settings
+model_config:
+  temperature: 0.0  # Deterministic results
+  max_tokens: 128   # Sufficient for classification
+
+# Run settings
+batch_size: 5
+seed: 42
+output_dir: "./demo_runs"

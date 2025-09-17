@@ -1,0 +1,24 @@
+name: "Stub Model Test"
+description: "Test evaluation with stub model (no API keys needed)"
+
+models:
+  - "stub/minimal"
+
+dataset: "synthetic"
+split: "test"
+sample_size: 5
+
+task: "spam"
+labels: ["spam", "ham"]
+label_definitions:
+  spam: "Unsolicited promotional or malicious content"
+  ham: "Legitimate, wanted communication"
+
+budget_limit: 0.10
+model_config:
+  temperature: 0.0
+  max_tokens: 128
+
+batch_size: 5
+seed: 42
+output_dir: "./test_runs"

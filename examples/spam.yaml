@@ -1,0 +1,27 @@
+batch_size: 16
+budget_limit: 1.0
+dataset: sms_spam
+description: SMS spam classification benchmark
+fewshot_examples: null
+label_definitions:
+  ham: Legitimate personal or transactional message
+  spam: Unsolicited or deceptive promotional content
+labels:
+- spam
+- ham
+model_config:
+  max_tokens: 128
+  system_prompt: You are a helpful assistant that classifies text. Always respond
+    with valid JSON.
+  temperature: 0.0
+models:
+- gpt-4o-mini
+- openrouter/meta-llama/llama-3.1-8b-instruct
+name: spam_detection
+output_dir: ./runs
+prompt_template: prompts/base.jinja
+sample_size: 100
+seed: 13
+split: test
+task: spam
+timeout_seconds: 60

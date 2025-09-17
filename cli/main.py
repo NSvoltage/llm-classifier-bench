@@ -125,53 +125,127 @@ def cmd_examples(args):
     console.print("[blue]Run with: llm-bench run examples/sentiment.yaml[/blue]")
 
 def cmd_report(args):
-    """Show benchmark results."""
+    """Show enhanced benchmark results with detailed metrics and traceability."""
     run_dir = Path(args.run_dir)
 
     if not run_dir.exists():
         console.print(f"[red]❌ Run directory not found: {run_dir}[/red]")
         sys.exit(1)
 
-    # Load summary
+    # Load files
     summary_file = run_dir / "summary.json"
+    config_file = run_dir / "config.yaml"
+    cost_file = run_dir / "cost_analysis.json"
+
     if not summary_file.exists():
         console.print(f"[red]❌ Summary file not found: {summary_file}[/red]")
         sys.exit(1)
 
     import json
+    import yaml
     with open(summary_file) as f:
         summary = json.load(f)
 
-    # Display results
-    console.print(f"\n[bold cyan]📊 Benchmark Results: {run_dir.name}[/bold cyan]\n")
+    # Load configuration for traceability
+    config = {}
+    if config_file.exists():
+        with open(config_file) as f:
+            config = yaml.safe_load(f)
 
-    table = Table(show_header=True, header_style="bold magenta")
-    table.add_column("Model", style="cyan")
-    table.add_column("Accuracy", justify="right", style="yellow")
+    # Load cost analysis
+    cost_analysis = {}
+    if cost_file.exists():
+        with open(cost_file) as f:
+            cost_analysis = json.load(f)
+
+    # Header with benchmark info
+    console.print(f"\n[bold cyan]📊 Benchmark Results: {run_dir.name}[/bold cyan]")
+    console.print(f"[dim]📅 Dataset: {config.get('dataset', 'unknown')} | 📏 Sample Size: {config.get('sample_size', 'unknown')} | 🎯 Task: {config.get('task', 'unknown')}[/dim]\n")
+
+    # Main results table
+    table = Table(show_header=True, header_style="bold magenta", box=None)
+    table.add_column("Model", style="cyan", width=30)
+    table.add_column("Accuracy", justify="right", style="green")
     table.add_column("F1 Score", justify="right", style="yellow")
-    table.add_column("Cost", justify="right", style="red")
     table.add_column("Latency", justify="right", style="blue")
+    table.add_column("Total Cost", justify="right", style="red")
+    table.add_column("Cost/Pred", justify="right", style="red")
+
+    best_accuracy = 0
+    best_model = ""
 
     for model_name, results in summary["models"].items():
         if "error" in results:
             table.add_row(
                 model_name,
-                "ERROR",
-                "ERROR",
-                "$0.00",
-                "N/A"
+                "[red]ERROR[/red]",
+                "[red]ERROR[/red]",
+                "[red]N/A[/red]",
+                "[red]$0.00[/red]",
+                "[red]N/A[/red]"
             )
         else:
+            accuracy = results['accuracy']
+            if accuracy > best_accuracy:
+                best_accuracy = accuracy
+                best_model = model_name
+
+            # Calculate cost per prediction
+            total_cost = results['total_cost_usd']
+            sample_size = config.get('sample_size', 1)
+            cost_per_pred = total_cost / sample_size if sample_size > 0 else 0
+
             table.add_row(
                 model_name,
-                f"{results['accuracy']:.3f}",
+                f"[bold]{accuracy:.3f}[/bold]" if accuracy == best_accuracy else f"{accuracy:.3f}",
                 f"{results['f1_macro']:.3f}",
-                f"${results['total_cost_usd']:.4f}",
-                f"{results['avg_latency_ms']:.0f}ms"
+                f"{results['avg_latency_ms']:.0f}ms",
+                f"${total_cost:.4f}",
+                f"${cost_per_pred:.4f}"
             )
 
     console.print(table)
-    console.print(f"\n[bold]Total Cost: ${summary['total_cost_usd']:.4f}[/bold]")
+
+    # Summary stats
+    total_cost = summary['total_cost_usd']
+    console.print(f"\n[bold]💰 Total Cost: ${total_cost:.4f}[/bold]")
+    if best_model:
+        console.print(f"[bold green]🏆 Best Model: {best_model} ({best_accuracy:.3f} accuracy)[/bold green]")
+
+    # Model Configuration Details
+    if config.get('model_config'):
+        console.print(f"\n[bold]⚙️  Model Configuration:[/bold]")
+        model_config = config['model_config']
+        config_table = Table(show_header=False, box=None, pad_edge=False)
+        config_table.add_column("Setting", style="cyan")
+        config_table.add_column("Value", style="white")
+
+        for key, value in model_config.items():
+            config_table.add_row(f"  {key}:", str(value))
+        console.print(config_table)
+
+    # Detailed Cost Breakdown
+    if cost_analysis:
+        console.print(f"\n[bold]💳 Cost Breakdown:[/bold]")
+        cost_table = Table(show_header=True, box=None)
+        cost_table.add_column("Model", style="cyan")
+        cost_table.add_column("Input Tokens", justify="right", style="blue")
+        cost_table.add_column("Output Tokens", justify="right", style="blue")
+        cost_table.add_column("Predictions", justify="right", style="yellow")
+        cost_table.add_column("Total Cost", justify="right", style="red")
+
+        for model_name, cost_data in cost_analysis.get('per_model', {}).items():
+            cost_table.add_row(
+                model_name,
+                f"{cost_data.get('total_input_tokens', 0):,}",
+                f"{cost_data.get('total_output_tokens', 0):,}",
+                f"{cost_data.get('total_predictions', 0):,}",
+                f"${cost_data.get('total_cost', 0):.4f}"
+            )
+        console.print(cost_table)
+
+    # Show command to view individual predictions
+    console.print(f"\n[dim]💡 View individual predictions: [bold]cat {run_dir}/model_*/predictions.jsonl[/bold][/dim]")
 
 def main():
     """Main CLI entry point."""
